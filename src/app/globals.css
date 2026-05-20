@@ -1,0 +1,135 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 30% 97%;
+    --foreground: 222 28% 14%;
+
+    --surface: 0 0% 100%;
+    --surface-foreground: 222 28% 14%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 28% 14%;
+
+    --sidebar: 0 0% 100%;
+    --sidebar-foreground: 222 24% 24%;
+    --sidebar-accent: 248 90% 97%;
+    --sidebar-accent-foreground: 248 75% 50%;
+
+    --primary: 248 75% 58%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 25% 95%;
+    --secondary-foreground: 222 28% 14%;
+
+    --muted: 220 20% 95%;
+    --muted-foreground: 222 12% 46%;
+
+    --accent: 248 90% 97%;
+    --accent-foreground: 248 75% 50%;
+
+    --border: 220 18% 90%;
+    --input: 220 18% 90%;
+    --ring: 248 75% 58%;
+
+    --success: 152 60% 40%;
+    --success-foreground: 0 0% 100%;
+    --success-soft: 152 60% 95%;
+
+    --warning: 32 95% 50%;
+    --warning-foreground: 0 0% 100%;
+    --warning-soft: 32 95% 95%;
+
+    --radius: 0.875rem;
+  }
+
+  .dark {
+    --background: 224 32% 7%;
+    --foreground: 220 20% 96%;
+
+    --surface: 224 28% 10%;
+    --surface-foreground: 220 20% 96%;
+
+    --card: 224 28% 11%;
+    --card-foreground: 220 20% 96%;
+
+    --sidebar: 224 30% 9%;
+    --sidebar-foreground: 220 18% 80%;
+    --sidebar-accent: 248 60% 18%;
+    --sidebar-accent-foreground: 248 90% 88%;
+
+    --primary: 248 80% 68%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 224 22% 16%;
+    --secondary-foreground: 220 20% 96%;
+
+    --muted: 224 22% 14%;
+    --muted-foreground: 220 14% 64%;
+
+    --accent: 248 60% 20%;
+    --accent-foreground: 248 90% 88%;
+
+    --border: 224 22% 18%;
+    --input: 224 22% 18%;
+    --ring: 248 80% 68%;
+
+    --success: 152 55% 50%;
+    --success-foreground: 0 0% 100%;
+    --success-soft: 152 40% 16%;
+
+    --warning: 32 90% 55%;
+    --warning-foreground: 0 0% 100%;
+    --warning-soft: 32 50% 18%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body {
+    @apply bg-background text-foreground;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  body {
+    font-family: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont,
+      "Segoe UI", sans-serif;
+  }
+}
+
+@layer components {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--border));
+    border-radius: 9999px;
+  }
+}
+
+@layer utilities {
+  .gradient-cta {
+    background-image: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a855f7 100%);
+  }
+
+  .gradient-hero {
+    background-image: linear-gradient(120deg, hsl(var(--accent)) 0%, hsl(var(--surface)) 60%);
+  }
+
+  .gradient-icon {
+    background-image: linear-gradient(135deg, #818cf8 0%, #a855f7 100%);
+  }
+}
